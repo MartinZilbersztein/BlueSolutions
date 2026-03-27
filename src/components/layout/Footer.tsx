@@ -1,44 +1,115 @@
+"use client";
+
 import Link from "next/link";
-import { site, navLinks, footer } from "@/content/site";
+import { Instagram, Youtube, MessageCircle, Linkedin, Mail, Phone } from "lucide-react";
+import { site } from "@/content/site";
+import { useLanguage, translations } from "@/context/LanguageContext";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { lang } = useLanguage();
+  const t = translations[lang];
+  const footer = t.footer;
 
   return (
     <footer className="border-t border-border/50 bg-background">
-      <div className="mx-auto max-w-container px-4 py-16 sm:px-6 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:px-8 lg:py-20">
-        <div className="max-w-lg">
-          <p className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            {site.name}
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">{footer.line}</p>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between lg:mt-0 lg:min-w-[min(100%,28rem)]">
-          <nav aria-label="Footer">
-            <ul className="flex flex-col gap-2 sm:gap-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex flex-col gap-3">
-            {footer.social.map((item) => (
+      <div className="mx-auto max-w-container px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div>
+            <p className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {site.name}
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">{footer.motto}</p>
+            <div className="mt-6 flex items-center gap-4">
               <a
-                key={item.label}
-                href={item.href}
-                className="w-fit text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+                href={footer.social[0].href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground transition-colors hover:text-primary"
               >
-                {item.label}
+                <Instagram className="h-5 w-5" />
               </a>
-            ))}
+              <a
+                href={footer.social[1].href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Youtube className="h-5 w-5" />
+              </a>
+              <a
+                href={footer.social[2].href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <span className="text-muted-foreground transition-colors hover:text-primary text-sm font-bold">TT</span>
+              </a>
+              <a
+                href={footer.social[3].href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Linkedin className="h-5 w-5" />
+              </a>
+              <a
+                href={footer.social[4].href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <MessageCircle className="h-5 w-5" />
+              </a>
+            </div>
+          </div>
+          <div className="md:col-span-2">
+            <div className="grid grid-cols-2 gap-8">
+              <div>
+                <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                  {footer.contact.title}
+                </h3>
+                <div className="mt-4 space-y-3">
+                  <a
+                    href={`mailto:${footer.contact.email}`}
+                    className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Mail className="h-4 w-4" />
+                    {footer.contact.email}
+                  </a>
+                  <a
+                    href={`tel:${footer.contact.phone.replace(/\s/g, '')}`}
+                    className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Phone className="h-4 w-4" />
+                    {footer.contact.phone}
+                  </a>
+                  <a
+                    href={`https://www.instagram.com/${footer.contact.instagram.replace('@', '')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Instagram className="h-4 w-4" />
+                    {footer.contact.instagram}
+                  </a>
+                </div>
+              </div>
+              <nav aria-label="Footer links">
+                <ul className="flex flex-col gap-2">
+                  {t.navLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
           </div>
         </div>
       </div>

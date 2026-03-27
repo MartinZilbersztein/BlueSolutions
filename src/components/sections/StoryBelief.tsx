@@ -1,11 +1,11 @@
 "use client";
 
 import { useLanguage, translations } from "@/context/LanguageContext";
-import { belief } from "@/content/site";
 
 export function StoryBelief() {
   const { lang } = useLanguage();
   const t = translations[lang];
+  const belief = t.belief;
 
   return (
     <section
@@ -20,7 +20,7 @@ export function StoryBelief() {
               id="belief-heading"
               className="max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl"
             >
-              {t.belief_title}
+              {belief.headline}
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               {belief.subtext}
@@ -48,7 +48,7 @@ export function StoryBelief() {
             <div className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-br from-primary/[0.07] via-transparent to-transparent" />
             <blockquote className="relative border-l-2 border-primary/80 pl-6">
               <p className="font-display text-xl font-medium leading-snug tracking-tight text-foreground sm:text-2xl sm:leading-snug">
-                {belief.headline}
+                {belief.quote}
               </p>
             </blockquote>
             <div className="relative mt-10 h-px w-14 rounded-full bg-primary/50" aria-hidden />

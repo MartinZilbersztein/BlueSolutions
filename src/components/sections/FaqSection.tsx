@@ -1,17 +1,17 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { faqs } from "@/content/site";
 import { useLanguage, translations } from "@/context/LanguageContext";
 
 export function FaqSection() {
   const { lang } = useLanguage();
   const t = translations[lang];
+  const faq = t.faq;
 
   return (
     <section
       id="faq"
-      className="scroll-mt-24 border-t border-border/30 bg-background py-24 sm:py-32"
+      className="scroll-mt-24 border-t border-border/30 bg-background py-16 sm:py-20"
       aria-labelledby="faq-heading"
     >
       <div className="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
@@ -20,15 +20,15 @@ export function FaqSection() {
             id="faq-heading"
             className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
           >
-            {t.faq_title}
+            {faq.title}
           </h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            {lang === "es" ? "Respuestas breves a las preguntas más habituales." : "Short answers to what clients usually ask first."}
+            {faq.subtitle}
           </p>
         </div>
 
         <div className="mx-auto mt-10 max-w-3xl space-y-1">
-          {faqs.map((item) => (
+          {faq.items.map((item) => (
             <details
               key={item.question}
               className="group border-b border-border/50"

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { site, navLinks, logo } from "@/content/site";
+import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { useLanguage, translations } from "@/context/LanguageContext";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
@@ -23,8 +23,8 @@ export function Header() {
           onClick={() => setOpen(false)}
         >
           <img
-            src={logo.src}
-            alt={logo.alt}
+            src={site.logo.src}
+            alt={site.logo.alt}
             width={140}
             height={40}
             className="h-8 w-auto max-h-9 object-contain object-left sm:h-9"
@@ -39,7 +39,7 @@ export function Header() {
           className="hidden items-center gap-1 md:flex"
           aria-label="Primary"
         >
-          {navLinks.map((link) => (
+          {t.navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -79,7 +79,7 @@ export function Header() {
           className="border-t border-border/50 bg-[hsl(222_47%_4%)] md:hidden"
         >
           <Container as="div" className="flex flex-col gap-1 py-4">
-            {navLinks.map((link) => (
+            {t.navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

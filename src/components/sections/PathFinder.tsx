@@ -2,24 +2,25 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { paths, pathSection, type PathId } from "@/content/site";
+import { useLanguage, translations } from "@/context/LanguageContext";
 
 export function PathFinder() {
-  const [active, setActive] = useState<PathId | null>(null);
+  const [active, setActive] = useState<string | null>(null);
+  const { lang } = useLanguage();
+  const t = translations[lang];
+  const pathSection = t.pathSection;
+  const paths = t.pathSection.paths;
   const selected = paths.find((p) => p.id === active);
 
   return (
     <section
       id="path"
-      className="scroll-mt-24 bg-muted/20 py-24 sm:py-32"
+      className="scroll-mt-24 bg-muted/20 py-20 sm:py-24"
       aria-labelledby="path-heading"
     >
       <div className="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div className="max-w-xl">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.35em] text-primary/90">
-              Ch.{pathSection.chapter} / {pathSection.chapterTitle}
-            </p>
             <h2
               id="path-heading"
               className="mt-5 font-display text-3xl font-semibold tracking-tight text-foreground sm:mt-6 sm:text-4xl"
@@ -31,7 +32,7 @@ export function PathFinder() {
             </p>
           </div>
           <p className="max-w-xs text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground lg:pb-1 lg:text-right">
-            Your choice updates the text
+            {pathSection.hint}
           </p>
         </div>
 
@@ -75,7 +76,7 @@ export function PathFinder() {
               {selected ? (
                 <>
                   <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary">
-                    If this is you
+                    {pathSection.selectedIntro}
                   </p>
                   <p className="mt-5 text-lg leading-relaxed text-foreground/95">
                     {selected.response}
@@ -84,12 +85,12 @@ export function PathFinder() {
                     href="#contact"
                     className="mt-9 inline-flex w-fit text-sm font-semibold text-primary underline-offset-4 hover:underline"
                   >
-                    Bring this to hello →
+                    {pathSection.selectedAction}
                   </Link>
                 </>
               ) : (
                 <p className="max-w-md text-muted-foreground lg:text-lg lg:leading-relaxed">
-                  Tap a situation on the left to see how we’d typically approach it.
+                  {pathSection.defaultPrompt}
                 </p>
               )}
             </div>

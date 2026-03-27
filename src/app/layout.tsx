@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Syne } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -73,6 +74,7 @@ export default function RootLayout({
           <Header />
           <main>{children}</main>
           <Footer />
+          <WhatsAppFab />
         </LanguageProvider>
       </body>
     </html>
