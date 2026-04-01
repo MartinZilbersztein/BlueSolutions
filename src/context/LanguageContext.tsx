@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useState } from "react";
 import { translations } from "@/content/site";
 
 type Language = "en" | "es";
@@ -15,18 +15,13 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 export { translations };
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Language>("en");
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const browserLang = window.navigator.language ?? "";
-      setLang(browserLang.toLowerCase().startsWith("es") ? "es" : "en");
-    }
-  }, []);
+  const [lang, setLang] = useState<Language>("es");
 
   return (
     <LanguageContext.Provider value={{ lang, setLang }}>
-      {children}
+      <div suppressHydrationWarning>
+        {children}
+      </div>
     </LanguageContext.Provider>
   );
 }

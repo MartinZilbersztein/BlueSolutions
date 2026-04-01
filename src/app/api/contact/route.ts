@@ -3,18 +3,12 @@ import nodemailer from 'nodemailer';
 import { emailConfig, generateEmailHTML } from '@/lib/email-config';
 
 export async function POST(request: NextRequest) {
-  // Only accept POST requests
-  if (request.method !== 'POST') {
-    return NextResponse.json({ error: 'Method not allowed' }, { status: 405 });
-  }
-
   try {
-    // Parse form data
     const data = await request.json();
     const { name, email, projectType, message, language } = data;
 
-    // Validate required fields
-    if (!name || !email || !projectType || !message) {
+    // Validación básica
+    if (!name || !email || !projectType) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -64,7 +58,7 @@ export async function POST(request: NextRequest) {
     }
 
     await transporter.sendMail({
-      from: emailConfig.from,
+      from: 'noreply@resend.dev',
       to: sendToRecipients.join(', '),
       subject: emailConfig.subject,
       html: emailHTML,
@@ -75,12 +69,13 @@ export async function POST(request: NextRequest) {
       success: true,
       message: 'Email sent successfully',
     });
+
   } catch (error) {
     console.error('Email sending error:', error);
+
     return NextResponse.json(
-      { 
+      {
         error: error instanceof Error ? error.message : 'Failed to send email',
-        details: process.env.NODE_ENV === 'development' ? String(error) : undefined,
       },
       { status: 500 }
     );

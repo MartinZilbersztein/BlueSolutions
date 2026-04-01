@@ -31,7 +31,15 @@ export function ClosingContact() {
             </p>
             <p className="mt-8 hidden text-sm font-semibold text-foreground lg:block">
               {contact.policy}{" "}
-              <span className="text-primary">{contact.submitLabel}</span>.
+              <a
+                href="https://wa.me/5491170580326"
+                target="_blank"
+                rel="noreferrer"
+                className="text-primary hover:underline"
+              >
+                {contact.submitLabel}
+              </a>
+              .
             </p>
           </header>
 

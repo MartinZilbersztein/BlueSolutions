@@ -20,115 +20,121 @@ export const translations = {
       chapter: '01',
       chapterTitle: 'Arrival',
       title: 'The feed never pauses. \n Your business neither.',
-      subtitle:
-        'We are the studio you call when the brief isn\'t \'make it pretty\' — it\'s make people understand why you exist, and what to do next.',
+      subtitle: 'We design and build digital  solutions to make everything work better.',
       continue: 'Continue',
       contact: 'Go to contact',
     },
     cta_text: 'Say hello',
     belief: {
-      headline: 'Most websites don\'t fail on looks. They fail on clarity.',
-      quote: 'Most websites don\'t fail on looks. They fail on clarity.',
-      subtext:
-        'People leave when they\'re unsure what you offer, who it\'s for, or what to do next — so visits rarely turn into real conversations.',
+      headline: 'If it doesn’t work well, it shows.',
+      quote: 'Good performance shouldn’t be a privilege.',
+      subtext: 'When things aren’t properly solved, activity doesn’t help: everything becomes more manual, slower, and harder to sustain.',
       problems: [
-        'Sites that look fine but don\'t consistently bring in clients.',
-        'Everything important still happens on WhatsApp or DMs because the site doesn\'t guide anyone.',
-        'An online presence with no system: no clear story, no obvious next step.',
+        'You rely on too many manual processes: replying to inquiries, handling orders, or updating information.',
+        'Your business runs through WhatsApp or DMs, and depends on someone being available to guide customers.',
+         'There’s no clear way to guide people to understand what you offer, why it matters, and what to do next.',
       ],
     },
-    pathSection: {
-      chapter: '03',
-      chapterTitle: 'Orientation',
-      heading: 'What situation are you in?',
-      sub: 'Choose one. You\'ll see how we usually think about it — then say hello when you\'re ready.',
-      hint: '',
-      selectedIntro: 'If this is you',
-      selectedAction: 'Bring this to hello →',
-      defaultPrompt: 'Tap a situation on the left to see how we’d typically approach it.',
-      paths: [
-        {
-          id: 'new',
-          label: 'Starting or rebranding',
-          short: 'New company, new offer, or first serious site',
-          response:
-            'We nail the one sentence a visitor should remember before we design screens. That keeps the build honest: every block supports that idea.',
-        },
-        {
-          id: 'repair',
-          label: 'Fixing what’s live',
-          short: 'Slow, confusing, or underperforming',
-          response:
-            'We find where people drop off — message, structure, speed — and fix what moves outcomes. Not a full rebuild unless you actually need one.',
-        },
-        {
-          id: 'scale',
-          label: 'Outgrowing the basics',
-          short: 'More traffic, products, or moving parts',
-          response:
-            'We keep the experience clear as things get complex: simpler paths, steadier patterns, and tools that match how you work day to day.',
-        },
-      ],
+  pathSection: {
+  chapter: '03',
+  chapterTitle: 'Orientation',
+  heading: 'What do we do?',
+  sub: 'We design and build solutions based on what you need to solve, not on predefined services.',
+  hint: '',
+  selectedIntro: 'If this is your case',
+  selectedAction: 'Contact us →',
+  defaultPrompt: 'Select a situation on the left to see how we usually approach it.',
+  paths: [
+    {
+      id: 'new',
+      label: 'Presence that works',
+      short: 'New business, new offer, or your first serious site',
+      response:
+        'We design and build websites and digital experiences that are clear, useful, and effective. They communicate your brand identity and value proposition, and help users move forward more easily.'
     },
-    signaturePiece: {
-      chapter: '05',
-      label: 'One piece',
-      kicker: 'The kind of result we aim for',
-      title: 'Clarity that moves people to act',
-      role: 'Relevant whether you sell services, products, or ideas',
-      lede:
-        'The specifics change from client to client, but the outcome we care about is steady: visitors understand who you are, why it matters, and what to do next — without you re-explaining everything in private messages.',
-      body:
-        'We align structure, language, and interaction so your site does real work for the business. Same bar for a studio, a clinic, or a growing team: trust, comprehension, and one clear next step.',
-      footnote: 'Placeholder visual — swap for imagery that fits your sector when you’re ready.',
+    {
+      id: 'repair',
+      label: 'Simpler processes',
+      short: 'Less manual, more organized.',
+      response:
+        'We organize and optimize how things work day to day. From automations to clearer workflows, so everything doesn’t rely on constant manual effort.'
     },
-    faq: {
-      title: 'FAQ',
-      subtitle: 'Short answers to what clients usually ask first.',
-      items: [
-        {
-          question: 'How long does a project take?',
-          answer:
-            'Depends on scope. A focused site is often a few weeks; larger work takes longer. After a short call we’ll give a realistic range.',
-        },
-        {
-          question: 'Can I update the website after it’s finished?',
-          answer:
-            'Yes. You get a handoff you can maintain, or we can stay on for updates and iteration.',
-        },
-        {
-          question: 'Do you include hosting or domain?',
-          answer:
-            'We’ll point you to a simple setup and help you go live. Domain and hosting stay in your name.',
-        },
-        {
-          question: 'How much does a website cost?',
-          answer:
-            'No flat rate — it follows what you need. Tell us what you’re trying to achieve and we’ll answer with a clear range or proposal.',
-        },
-        {
-          question: 'Do you work with small businesses?',
-          answer:
-            'Yes, when you’re ready to treat the site as part of how you win work, not just a checkbox.',
-        },
-      ],
+    {
+      id: 'scale',
+      label: 'Connected systems',
+      short: 'Everything working together.',
+      response:
+        'We build solutions that integrate tools, channels, and processes so everything is connected, more predictable, and ready to scale.'
     },
-    contact: {
-      chapter: '06',
-      chapterTitle: 'Closing',
-      title: 'Say hello',
-      subtitle:
-        'Tell us what you want to fix or launch. We read everything and reply with next steps — usually within one business day.',
-      submitLabel: 'Request a quote',
-      formNote: 'No pitch deck required. A paragraph and a link is enough to start.',
-      policy: 'Ready? Use the form — primary action is',
-      projectTypes: [
-        'New brand or launch',
-        'Repair / performance',
-        'Commerce or scale',
-        'Something else',
-      ],
+  ],
+},
+
+signaturePiece: {
+  chapter: '05',
+  label: 'One piece',
+  kicker: 'The outcome we aim for',
+  title: 'Clarity that drives action',
+  role: 'Relevant if you sell services, products, or ideas',
+  lede:
+    'Details vary from client to client, but the outcome that matters stays the same: visitors understand who you are, why it matters, and what to do next — without you having to explain everything again in private.',
+  body:
+    'We align structure, language, and interaction so your site does real work for your business. The same standard applies whether it’s a studio, a clinic, or a growing team: trust, understanding, and a clear next step.',
+  footnote: 'Example visual — replace it with images that fit your industry when ready.',
+},
+
+faq: {
+  title: 'Frequently asked questions',
+  subtitle: 'Short answers to common questions.',
+  items: [
+    {
+      question: 'How long does a project take?',
+      answer:
+        'It depends on the scope. A focused website usually takes a few weeks; larger projects take longer. After a short call, we provide a realistic timeline.',
     },
+    {
+      question: 'Can I update the site later?',
+      answer:
+        'Yes. You’ll receive a handoff to manage it yourself, or we can continue working together for updates and iteration.',
+    },
+    {
+      question: 'Do you include hosting or domain?',
+      answer:
+        'We provide a simple setup and help you go live. The domain and hosting remain under your ownership.',
+    },
+    {
+      question: 'How much does a website cost?',
+      answer:
+        'There’s no fixed price — it depends on your needs. Tell us what you want to achieve and we’ll give you a clear range or proposal.',
+    },
+    {
+      question: 'Do you work with small businesses?',
+      answer:
+        'Yes — when you’re ready to treat your site as part of how you generate work, not just a formality.',
+    },
+  ],
+}, 
+   contact: {
+  chapter: '06',
+  chapterTitle: 'Closing',
+  title: 'Let’s talk',
+  subtitle:
+    'Tell us what you want to improve or build. We review every message and reply with clear next steps — usually within one business day.',
+  submitLabel: 'Start a conversation',
+  formNote:
+    'No need for long briefs. A short description and, if you have it, a link to what you’re working on is enough.',
+  policy:
+  'Prefer something quick? You can message us on WhatsApp, but the form helps us better understand your case.',
+  projectTypes: [
+    'New project or launch',
+    'Improve something that isn’t working well',
+    'Automate or organize processes',
+    'Not sure yet',
+  ],
+  nameRequired: 'Name is required',
+  emailOrPhoneRequired: 'Email or phone is required',
+  invalidEmailOrPhone: 'Please enter a valid email or phone number',
+  projectTypeRequired: 'Project type is required',
+}, 
     footer: {
       line: 'Transforming ideas into technology solutions',
       contact: {
@@ -138,10 +144,10 @@ export const translations = {
         instagram: '@bluesolutions.tech',
       },
       social: [
-        { label: 'Instagram', href: 'https://www.instagram.com' },
-        { label: 'YouTube', href: 'https://www.youtube.com' },
-        { label: 'TikTok', href: 'https://www.tiktok.com' },
-        { label: 'LinkedIn', href: 'https://www.linkedin.com' },
+        { label: 'Instagram', href: 'https://www.instagram.com/bluesolutions.tech' },
+        { label: 'YouTube', href: 'https://www.youtube.com/bluesolutionstech' },
+        { label: 'TikTok', href: 'https://tiktok.com/@blue.solutions.tech' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/company/blue-solutions-tech' },
         { label: 'WhatsApp', href: 'https://wa.me/5491170580326' },
       ],
       legal: '© {year} Blue Solutions. All rights reserved.',
@@ -165,7 +171,7 @@ export const translations = {
       chapter: '01',
       chapterTitle: 'Arribo',
       title: 'El flujo no se detiene.\nTu sitio tampoco.',
-      subtitle: 'Diseñamos y desarrollamos soluciones para que todo funcione mejor.',
+      subtitle: 'Diseñamos y desarrollamos soluciones digitales para que todo funcione mejor.',
       continue: 'Continuar',
       contact: 'Ir al contacto',
     },
@@ -186,7 +192,7 @@ export const translations = {
  chapterTitle: 'Orientación',
  heading: '¿Qué hacemos?',
  sub: 'Diseñamos y desarrollamos soluciones según lo que necesitás resolver, no según un servicio cerrado.',
- hint: 'Tu elección actualiza el texto', selectedIntro: 'Si esto es tu caso', selectedAction: 'Contactanos →',
+ hint: '', selectedIntro: 'Si esto es tu caso', selectedAction: 'Contactanos →',
  defaultPrompt: 'Tocá una situación a la izquierda para ver cómo solemos abordarlo.',
  paths: [
  {
@@ -255,23 +261,28 @@ export const translations = {
  },
  ],
  },
- contact: {
- chapter: '06',
- chapterTitle: 'Cierre',
- title: 'Decí hola',
- subtitle:
- 'Contanos qué querés arreglar o lanzar. Leemos todo y responemos con siguientes pasos — por lo general en un día hábil.',
- submitLabel: 'Solicitar presupuesto',
- formNote: 'No hace falta pitch deck. Un párrafo y un enlace alcanza para arrancar.',
- policy: 'Listo? Usá el formulario — acción primaria:',
- projectTypes: [
- 'Lanzar un producto con alcance internacional',
- 'Renovar una plataforma obsoleta',
- 'Integrar sistemas internos / APIs',
- 'Automatizar procesos manuales',
- 'Soporte continuo o equipo extendido',
- ],
- },
+contact: {
+  chapter: '06',
+  chapterTitle: 'Cierre',
+  title: 'Hablemos',
+  subtitle:
+    'Contanos qué querés mejorar o construir. Leemos todos los mensajes y respondemos con próximos pasos claros.',
+  submitLabel: 'Iniciar conversación',
+  formNote:
+    'No hace falta algo elaborado. Con una breve descripción alcanza para empezar.',
+  policy:
+    '¿Preferís algo rápido? Podés escribirnos por WhatsApp, pero el formulario nos ayuda a entender mejor tu caso.',
+  projectTypes: [
+    'Nuevo proyecto o lanzamiento',
+    'Mejorar algo que no está funcionando bien',
+    'Automatizar u ordenar procesos',
+    'Todavía no lo tengo claro',
+  ],
+  nameRequired: 'El nombre es obligatorio',
+  emailOrPhoneRequired: 'El email o teléfono es obligatorio',
+  invalidEmailOrPhone: 'Por favor ingresa un email o teléfono válido',
+  projectTypeRequired: 'El tipo de proyecto es obligatorio',
+}, 
  footer: {
  line: 'Transformando ideas en soluciones tecnológicas',
  contact: {
@@ -280,13 +291,14 @@ export const translations = {
  phone: '+54 9 11 7058-0326',
  instagram: '@bluesolutions.tech',
  },
- social: [
- { label: 'Instagram', href: 'https://www.instagram.com' },
- { label: 'YouTube', href: 'https://www.youtube.com' },
- { label: 'TikTok', href: 'https://www.tiktok.com' },
- { label: 'LinkedIn', href: 'https://www.linkedin.com' },
- { label: 'WhatsApp', href: 'https://wa.me/5491170580326' },
- ],
+      social: [
+        { label: 'Instagram', href: 'https://www.instagram.com/bluesolutions.tech' },
+        { label: 'YouTube', href: 'https://www.youtube.com/bluesolutionstech' },
+        { label: 'TikTok', href: 'https://tiktok.com/@blue.solutions.tech' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/company/blue-solutions-tech' },
+        { label: 'WhatsApp', href: 'https://wa.me/5491170580326' },
+      ],
+
  legal: '© {year} Blue Solutions. All rights reserved.',
  motto: 'Transformando ideas en soluciones tecnológicas',
  },

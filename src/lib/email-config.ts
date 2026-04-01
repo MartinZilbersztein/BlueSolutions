@@ -6,12 +6,12 @@
 export const emailConfig = {
   // SMTP Configuration - Edit these for your email provider
   smtp: {
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: parseInt(process.env.SMTP_PORT || '587'),
+    host: process.env.SMTP_HOST || 'smtp.resend.com',
+    port: parseInt(process.env.SMTP_PORT || '465'),
     secure: process.env.SMTP_SECURE === 'true', // true for 465, false for 587
     auth: {
-      user: process.env.SMTP_USER || '',
-      pass: process.env.SMTP_PASSWORD || '',
+      user: process.env.SMTP_USER || 'resend',
+      pass: process.env.SMTP_PASSWORD || 're_GUk3ZdJF_ActfVc5DtUXcJQivSfyCAvn9',
     },
     // TLS options for Resend and other providers
     tls: {
@@ -22,12 +22,13 @@ export const emailConfig = {
 
   // Recipients - where form submissions will be sent
   recipients: [
-    process.env.RECIPIENT_1 || 'hello.bluesolutions@gmail.com',
-    process.env.RECIPIENT_2 || 'martinzilbersztein@gmail.com',
+    'hello.bluesolutions@gmail.com',
   ],
 
   // Sender email address
-  from: process.env.EMAIL_FROM || 'noreply@bluesolutions.ar',
+  from: (process.env.SMTP_USER && process.env.SMTP_USER !== 'undefined' && process.env.SMTP_USER.trim() !== '') 
+    ? process.env.SMTP_USER 
+    : 'noreply@resend.dev',
 
   // Email subject for form submissions
   subject: 'New form submission from website',

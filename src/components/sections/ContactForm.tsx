@@ -16,6 +16,7 @@ export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [validationErrors, setValidationErrors] = useState<string[]>([]);
   const { lang } = useLanguage();
   const t = translations[lang];
   const contact = t.contact;
@@ -24,13 +25,45 @@ export function ContactForm() {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    setValidationErrors([]);
 
     const formData = new FormData(e.currentTarget);
+    const name = formData.get("name") as string;
+    const emailOrPhone = formData.get("email") as string;
+    const projectType = formData.get("projectType") as string;
+    const message = formData.get("message") as string;
+
+    const errors: string[] = [];
+
+    if (!name?.trim()) {
+      errors.push(t.contact.nameRequired || "Name is required");
+    }
+
+    if (!emailOrPhone?.trim()) {
+      errors.push(t.contact.emailOrPhoneRequired || "Email or phone is required");
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneRegex = /^\+?[\d\s\-\(\)]{7,}$/; // simple phone regex, at least 7 digits
+      if (!emailRegex.test(emailOrPhone.trim()) && !phoneRegex.test(emailOrPhone.trim())) {
+        errors.push(t.contact.invalidEmailOrPhone || "Please enter a valid email or phone number");
+      }
+    }
+
+    if (!projectType) {
+      errors.push(t.contact.projectTypeRequired || "Project type is required");
+    }
+
+    if (errors.length > 0) {
+      setValidationErrors(errors);
+      setLoading(false);
+      return;
+    }
+
     const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      projectType: formData.get("projectType"),
-      message: formData.get("message"),
+      name: name.trim(),
+      email: emailOrPhone.trim(),
+      projectType,
+      message: message?.trim() || "",
       language: lang,
     };
 
@@ -99,6 +132,18 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="bg-transparent" noValidate>
+      {validationErrors.length > 0 && (
+        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 mb-6">
+          <p className="text-sm font-semibold text-red-600 mb-2">
+            {lang === 'es' ? 'Por favor corrige los siguientes errores:' : 'Please fix the following errors:'}
+          </p>
+          <ul className="text-sm text-red-500/80 list-disc list-inside">
+            {validationErrors.map((error, i) => (
+              <li key={i}>{error}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="grid gap-6 border-b border-border/40 pb-8 sm:grid-cols-2">
         <div className="sm:col-span-1">
           <label htmlFor="name" className={labelClass}>
@@ -116,15 +161,15 @@ export function ContactForm() {
         </div>
         <div className="sm:col-span-1">
           <label htmlFor="email" className={labelClass}>
-            Email
+            Email o número de teléfono
           </label>
           <input
             id="email"
             name="email"
-            type="email"
+            type="text"
             autoComplete="email"
             required
-            placeholder="you@company.com"
+            placeholder="tu@email.com o +54911234567"
             className={inputClass}
           />
         </div>
@@ -162,7 +207,6 @@ export function ContactForm() {
             id="message"
             name="message"
             rows={5}
-            required
             placeholder="Goals, timeline, links—anything that helps us understand the project."
             className={`${inputClass} min-h-[8rem] resize-y`}
           />
@@ -170,7 +214,6 @@ export function ContactForm() {
       </div>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted-foreground">
-          We respect your inbox. No spam—just a thoughtful reply.
         </p>
         <Button 
           type="submit" 

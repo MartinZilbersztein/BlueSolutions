@@ -89,7 +89,7 @@ export function ImmersiveHero() {
             >
               <div className="motion-safe:animate-hero-float motion-reduce:animate-none">
                 <img
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=625&fit=crop"
+                  src="https://peru.unir.net/wp-content/uploads/sites/2/2024/07/Que-es-el-CEO-de-una-empresa-Estas-son-sus-habilidades-y-funciones2.jpg"
                   alt="Business team closing a successful deal with handshake"
                   className="aspect-[4/5] w-full object-cover"
                   loading="lazy"
