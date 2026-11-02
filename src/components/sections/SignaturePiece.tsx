@@ -5,45 +5,46 @@ import { CheckCircle } from "lucide-react";
 
 const content = {
   en: {
-    title: "Why work with us",
-    subtitle: "It’s not just what we do, but how we think and execute.",
+    title: "How we work",
+    subtitle:
+      "Every project follows three steps: understand what you need, define the scope, and put the solution into practice.",
     blocks: [
       {
-        title: "Understand before building",
+        title: "We understand what you need",
         description:
-          "We don’t start designing or developing right away. First, we understand what’s actually happening and what needs to be solved.",
+          "We hear your idea, look at the problem, and learn what you want to achieve.",
       },
       {
-        title: "No fixed packages",
+        title: "We define the solution",
         description:
-          "We don’t sell predefined services. Every solution is adapted to the specific needs of each case.",
+          "We consider the options and agree on the scope and features that make sense for your project.",
       },
       {
-        title: "Built to work",
+        title: "We put it into practice",
         description:
-          "Beyond visuals or technical details, what matters is that everything works in practice and holds over time.",
+          "We build the solution and coordinate its launch.",
       },
     ],
   },
   es: {
-    title: "Por qué trabajar con nosotros",
+    title: "Cómo trabajamos",
     subtitle:
-      "No es solo lo que hacemos, sino cómo lo pensamos y lo llevamos a la práctica.",
+      "Cuando nos acercás un proyecto, recorremos tres etapas: entendemos qué necesitás, definimos el alcance y lo llevamos a la práctica.",
     blocks: [
       {
-        title: "Entender antes de construir",
+        title: "Entendemos qué necesitás",
         description:
-          "No empezamos diseñando o desarrollando directamente. Primero entendemos qué está pasando y qué vale la pena resolver.",
+          "Escuchamos tu idea, analizamos el problema y conversamos sobre lo que querés conseguir.",
       },
       {
-        title: "Sin soluciones cerradas",
+        title: "Definimos la solución",
         description:
-          "No trabajamos con servicios predefinidos. Cada solución se adapta a lo que realmente necesitás.",
+          "Evaluamos alternativas y acordamos el alcance y las funciones que tienen sentido para tu proyecto.",
       },
       {
-        title: "Pensado para funcionar",
+        title: "La llevamos a la práctica",
         description:
-          "Más allá de lo visual o técnico, lo importante es que funcione en la práctica y se sostenga en el tiempo.",
+          "Construimos la solución y coordinamos su puesta en funcionamiento.",
       },
     ],
   },

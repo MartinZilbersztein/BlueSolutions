@@ -23,6 +23,7 @@ export function Footer() {
             <div className="mt-6 flex items-center gap-4">
               <a
                 href={footer.social[0].href}
+                aria-label={footer.social[0].label}
                 target="_blank"
                 rel="noreferrer"
                 className="text-muted-foreground transition-colors hover:text-primary"
@@ -31,6 +32,7 @@ export function Footer() {
               </a>
               <a
                 href={footer.social[1].href}
+                aria-label={footer.social[1].label}
                 target="_blank"
                 rel="noreferrer"
                 className="text-muted-foreground transition-colors hover:text-primary"
@@ -39,6 +41,7 @@ export function Footer() {
               </a>
               <a
                 href={footer.social[2].href}
+                aria-label={footer.social[2].label}
                 target="_blank"
                 rel="noreferrer"
                 className="text-muted-foreground transition-colors hover:text-primary"
@@ -47,6 +50,7 @@ export function Footer() {
               </a>
               <a
                 href={footer.social[3].href}
+                aria-label={footer.social[3].label}
                 target="_blank"
                 rel="noreferrer"
                 className="text-muted-foreground transition-colors hover:text-primary"
@@ -55,6 +59,7 @@ export function Footer() {
               </a>
               <a
                 href={footer.social[4].href}
+                aria-label={footer.social[4].label}
                 target="_blank"
                 rel="noreferrer"
                 className="text-muted-foreground transition-colors hover:text-primary"
@@ -95,7 +100,7 @@ export function Footer() {
                   </a>
                 </div>
               </div>
-              <nav aria-label="Footer links">
+              <nav aria-label={footer.footerNavLabel}>
                 <ul className="flex flex-col gap-2">
                   {t.navLinks.map((link) => (
                     <li key={link.href}>

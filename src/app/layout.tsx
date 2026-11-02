@@ -28,18 +28,19 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://bluesolutions.ar"),
   title: {
-    default: `${site.name} — Digital studio for clarity under pressure`,
+    default: `${site.name} — ${site.tagline}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   keywords: [
-    "digital agency",
-    "web design",
-    "Next.js",
-    "e-commerce",
-    "landing pages",
+    "desarrollo de software",
+    "desarrollo web",
+    "desarrollo de aplicaciones",
+    "sistemas a medida",
+    "automatización de procesos",
+    "soluciones tecnológicas",
     "Blue Solutions",
   ],
   authors: [{ name: site.name }],
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     description: site.description,
     url: "/",
     siteName: site.name,
-    locale: "en_US",
+    locale: "es_AR",
     type: "website",
   },
   twitter: {
@@ -68,8 +69,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${syne.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen font-sans" suppressHydrationWarning>
+    <html lang="es" className={`${inter.variable} ${syne.variable}`}>
+      <body className="min-h-screen font-sans">
         <LanguageProvider>
           <Header />
           <main>{children}</main>

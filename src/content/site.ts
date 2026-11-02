@@ -1,325 +1,393 @@
 ﻿/**
- * Blue Solutions — editorial-style content. Edit here to change the story.
+ * Blue Solutions — site copy and translations.
  */
 
 export const translations = {
   en: {
     meta: {
-      title: 'Blue Solutions — Digital studio for clarity under pressure.',
+      title: "Blue Solutions — Software and technology development",
       description:
-        'Blue Solutions is a digital agency that shapes web experiences through narrative, restraint, and craft — for teams who want their presence to feel inevitable.',
+        "We build custom software, websites, applications, business systems, platforms, and automations for individuals, startups, and companies. We also develop our own digital products.",
     },
+    navLabel: "Main navigation",
+    mobileMenu: {
+      open: "Open menu",
+      close: "Close menu",
+    },
+    languageLabel: "Select language",
+    whatsappLabel: "Contact us on WhatsApp",
     navLinks: [
-      { label: 'Belief', href: '#belief' },
-      { label: 'Your path', href: '#path' },
-      { label: 'A piece', href: '#piece' },
-      { label: 'FAQ', href: '#faq' },
-      { label: 'Hello', href: '#contact' },
+      { label: "Needs", href: "#belief" },
+      { label: "What we build", href: "#path" },
+      { label: "How we work", href: "#piece" },
+      { label: "FAQ", href: "#faq" },
+      { label: "Contact", href: "#contact" },
     ],
     hero: {
-      chapter: '01',
-      chapterTitle: 'Arrival',
-      title: 'The feed never pauses. \n Your business neither.',
-      subtitle: 'We design and build digital  solutions to make everything work better.',
-      continue: 'Continue',
-      contact: 'Go to contact',
+      title: "Ideas turned into\nreal solutions.",
+      subtitle:
+        "We develop software, applications, websites, systems, and automations to solve needs for individuals, startups, and companies.",
+      continue: "See what you can build",
+      contact: "Talk to us",
+      imageAlt: "Business team meeting around a table",
     },
-    cta_text: 'Say hello',
+    cta_text: "Get in touch",
     belief: {
-      headline: 'If it doesn’t work well, it shows.',
-      quote: 'Good performance shouldn’t be a privilege.',
-      subtext: 'When things aren’t properly solved, activity doesn’t help: everything becomes more manual, slower, and harder to sustain.',
+      headline: "What would you like technology to make easier?",
+      quote: "A useful solution starts with understanding the problem.",
+      subtext:
+        "We work with people and organizations that need a digital solution, whether they have a defined project or are still figuring out what to build.",
       problems: [
-        'You rely on too many manual processes: replying to inquiries, handling orders, or updating information.',
-        'Your business runs through WhatsApp or DMs, and depends on someone being available to guide customers.',
-         'There’s no clear way to guide people to understand what you offer, why it matters, and what to do next.',
+        "You have an idea for an app or digital product and want to explore how to make it real.",
+        "Your business relies on several tools that do not work well together.",
+        "You spend time on repetitive tasks that could be automated.",
+        "You need a system to manage your business, or want to launch a digital product.",
       ],
     },
-  pathSection: {
-  chapter: '03',
-  chapterTitle: 'Orientation',
-  heading: 'What do we do?',
-  sub: 'We design and build solutions based on what you need to solve, not on predefined services.',
-  hint: '',
-  selectedIntro: 'If this is your case',
-  selectedAction: 'Contact us →',
-  defaultPrompt: 'Select a situation on the left to see how we usually approach it.',
-  paths: [
-    {
-      id: 'new',
-      label: 'Presence that works',
-      short: 'New business, new offer, or your first serious site',
-      response:
-        'We design and build websites and digital experiences that are clear, useful, and effective. They communicate your brand identity and value proposition, and help users move forward more easily.'
+    pathSection: {
+      heading: "What we do",
+      sub: "We build custom software from scratch or adapt existing tools to fit your project. These are some of the areas we work in, not a closed list.",
+      hint: "",
+      groupLabel: "What we build",
+      selectedIntro: "What we can build",
+      selectedAction: "Tell us about your project",
+      defaultPrompt: "Choose an area to see what we can make.",
+      paths: [
+        {
+          id: "new",
+          label: "Websites and platforms",
+          short: "Websites, online stores, and digital platforms.",
+          response:
+            "We create business websites, online stores, and platforms tailored to your project. We can start from scratch or improve an existing product, adding the content and features it needs.",
+        },
+        {
+          id: "repair",
+          label: "Applications and custom systems",
+          short: "Web and mobile apps, management systems, and software.",
+          response:
+            "We create web and mobile applications, business management systems, and custom software for individuals and companies. Together, we define the scope and the features your work or product needs.",
+        },
+        {
+          id: "scale",
+          label: "Automations and integrations",
+          short: "Connected tools, APIs, and fewer manual tasks.",
+          response:
+            "We automate repetitive tasks and connect systems, services, and tools. Depending on the project, this can include integrations and APIs that move information without unnecessary manual steps.",
+        },
+      ],
     },
-    {
-      id: 'repair',
-      label: 'Simpler processes',
-      short: 'Less manual, more organized.',
-      response:
-        'We organize and optimize how things work day to day. From automations to clearer workflows, so everything doesn’t rely on constant manual effort.'
+    faq: {
+      title: "Frequently asked questions",
+      subtitle: "A few things people often ask before getting started.",
+      items: [
+        {
+          question: "What do you develop, and who do you work with?",
+          answer:
+            "We build websites, online stores, applications, platforms, custom systems, software, automations, and integrations. We work with individuals, entrepreneurs, and companies.",
+        },
+        {
+          question: "Can you build an app from scratch?",
+          answer:
+            "Yes. We can build an app or another digital product from the ground up, agreeing on its scope and key features with you.",
+        },
+        {
+          question: "Can I get in touch if I only have an idea?",
+          answer:
+            "Of course. You do not need a detailed specification. Tell us what you have in mind and we can discuss what kind of solution might make sense.",
+        },
+        {
+          question: "How much does a project cost?",
+          answer:
+            "The cost depends on the project's scope and features. Once we understand what you need, we can prepare a proposal.",
+        },
+        {
+          question: "How long does development take?",
+          answer:
+            "Timing depends on the project's scope and features. Once we know more, we can estimate a schedule.",
+        },
+        {
+          question: "Do you provide maintenance and support?",
+          answer:
+            "We can discuss maintenance or support based on the project. Any ongoing work and its terms are agreed separately.",
+        },
+        {
+          question: "Who owns the finished development?",
+          answer:
+            "It depends on the project. We can clarify ownership and usage terms when agreeing on the proposal.",
+        },
+      ],
     },
-    {
-      id: 'scale',
-      label: 'Connected systems',
-      short: 'Everything working together.',
-      response:
-        'We build solutions that integrate tools, channels, and processes so everything is connected, more predictable, and ready to scale.'
+    contact: {
+      title: "Tell us what you have in mind",
+      subtitle:
+        "You don't need to have everything figured out. Tell us what you need, and we'll work it out together.",
+      submitLabel: "Message us on WhatsApp",
+      policy: "Prefer a quick conversation? You can also reach us on WhatsApp.",
+      projectTypes: [
+        "Website or online store",
+        "Application, platform, or custom system",
+        "Automation or integration",
+        "Idea for a digital product",
+        "Improve or connect an existing solution",
+        "I am still deciding",
+      ],
+      nameLabel: "Name",
+      namePlaceholder: "Your name",
+      emailOrPhoneLabel: "Email or phone number",
+      emailOrPhonePlaceholder: "you@email.com or +1 555 123 4567",
+      projectTypeLabel: "What would you like to develop?",
+      projectTypePlaceholder: "Choose an option",
+      messageLabel: "Tell us a little more",
+      messagePlaceholder:
+        "What would you like to build, improve, or make easier?",
+      submitButtonLabel: "Send message",
+      sendingLabel: "Sending...",
+      successTitle: "Thanks for getting in touch.",
+      successMessage: "We have received your message.",
+      errorTitle: "We could not send your message",
+      configurationErrorTitle: "The contact form could not send your message",
+      configurationErrorMessage:
+        "Please check the SMTP settings or contact us on WhatsApp.",
+      setupInstructionsTitle: "Setup instructions",
+      setupInstructions: [
+        "Copy .env.example to .env.local.",
+        "Add the SMTP settings for your email provider.",
+        "Restart the development server.",
+      ],
+      retryLabel: "Try again",
+      validationIntro: "Please correct the following errors:",
+      sendError: "Please try again in a moment or contact us on WhatsApp.",
+      nameRequired: "Please enter your name.",
+      emailOrPhoneRequired: "Please enter your email or phone number.",
+      invalidEmailOrPhone: "Enter a valid email address or phone number.",
+      projectTypeRequired: "Please choose a project type.",
     },
-  ],
-},
-
-signaturePiece: {
-  chapter: '05',
-  label: 'One piece',
-  kicker: 'The outcome we aim for',
-  title: 'Clarity that drives action',
-  role: 'Relevant if you sell services, products, or ideas',
-  lede:
-    'Details vary from client to client, but the outcome that matters stays the same: visitors understand who you are, why it matters, and what to do next — without you having to explain everything again in private.',
-  body:
-    'We align structure, language, and interaction so your site does real work for your business. The same standard applies whether it’s a studio, a clinic, or a growing team: trust, understanding, and a clear next step.',
-  footnote: 'Example visual — replace it with images that fit your industry when ready.',
-},
-
-faq: {
-  title: 'Frequently asked questions',
-  subtitle: 'Short answers to common questions.',
-  items: [
-    {
-      question: 'How long does a project take?',
-      answer:
-        'It depends on the scope. A focused website usually takes a few weeks; larger projects take longer. After a short call, we provide a realistic timeline.',
-    },
-    {
-      question: 'Can I update the site later?',
-      answer:
-        'Yes. You’ll receive a handoff to manage it yourself, or we can continue working together for updates and iteration.',
-    },
-    {
-      question: 'Do you include hosting or domain?',
-      answer:
-        'We provide a simple setup and help you go live. The domain and hosting remain under your ownership.',
-    },
-    {
-      question: 'How much does a website cost?',
-      answer:
-        'There’s no fixed price — it depends on your needs. Tell us what you want to achieve and we’ll give you a clear range or proposal.',
-    },
-    {
-      question: 'Do you work with small businesses?',
-      answer:
-        'Yes — when you’re ready to treat your site as part of how you generate work, not just a formality.',
-    },
-  ],
-}, 
-   contact: {
-  chapter: '06',
-  chapterTitle: 'Closing',
-  title: 'Let’s talk',
-  subtitle:
-    'Tell us what you want to improve or build. We review every message and reply with clear next steps — usually within one business day.',
-  submitLabel: 'Start a conversation',
-  formNote:
-    'No need for long briefs. A short description and, if you have it, a link to what you’re working on is enough.',
-  policy:
-  'Prefer something quick? You can message us on WhatsApp, but the form helps us better understand your case.',
-  projectTypes: [
-    'New project or launch',
-    'Improve something that isn’t working well',
-    'Automate or organize processes',
-    'Not sure yet',
-  ],
-  nameRequired: 'Name is required',
-  emailOrPhoneRequired: 'Email or phone is required',
-  invalidEmailOrPhone: 'Please enter a valid email or phone number',
-  projectTypeRequired: 'Project type is required',
-}, 
     footer: {
-      line: 'Transforming ideas into technology solutions',
+      motto: "Technology that solves real problems.",
       contact: {
-        title: 'Contact',
-        email: 'hello.bluesolutions@gmail.com',
-        phone: '+54 9 11 7058-0326',
-        instagram: '@bluesolutions.tech',
+        title: "Contact",
+        email: "hello.bluesolutions@gmail.com",
+        phone: "+54 9 11 7058-0326",
+        instagram: "@bluesolutions.tech",
       },
+      footerNavLabel: "Footer navigation",
       social: [
-        { label: 'Instagram', href: 'https://www.instagram.com/bluesolutions.tech' },
-        { label: 'YouTube', href: 'https://www.youtube.com/bluesolutionstech' },
-        { label: 'TikTok', href: 'https://tiktok.com/@blue.solutions.tech' },
-        { label: 'LinkedIn', href: 'https://www.linkedin.com/company/blue-solutions-tech' },
-        { label: 'WhatsApp', href: 'https://wa.me/5491170580326' },
+        {
+          label: "Instagram",
+          href: "https://www.instagram.com/bluesolutions.tech",
+        },
+        { label: "YouTube", href: "https://www.youtube.com/bluesolutionstech" },
+        { label: "TikTok", href: "https://tiktok.com/@blue.solutions.tech" },
+        {
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/company/blue-solutions-tech",
+        },
+        { label: "WhatsApp", href: "https://wa.me/5491170580326" },
       ],
-      legal: '© {year} Blue Solutions. All rights reserved.',
-      motto: 'Transformando ideas en soluciones tecnológicas',
+      legal: "© {year} Blue Solutions. All rights reserved.",
     },
   },
   es: {
     meta: {
-      title: 'Blue Solutions — Estudio digital para claridad bajo presión.',
+      title: "Blue Solutions — Desarrollo de software y tecnología",
       description:
-        'Blue Solutions es una agencia digital que da forma a experiencias web a través de narrativas, mesura y oficio — para equipos que quieren que su presencia parezca inevitable.',
+        "Desarrollamos software, sitios web, aplicaciones, sistemas a medida, plataformas y automatizaciones para personas, emprendimientos y empresas. También creamos productos digitales propios.",
     },
+    navLabel: "Navegación principal",
+    mobileMenu: {
+      open: "Abrir menú",
+      close: "Cerrar menú",
+    },
+    languageLabel: "Elegir idioma",
+    whatsappLabel: "Contactanos por WhatsApp",
     navLinks: [
-      { label: 'Tu camino', href: '#belief' },
-      { label: 'Qué ofrecemos', href: '#path' },
-      { label: 'Por qué elegirnos', href: '#piece' },
-      { label: 'FAQ', href: '#faq' },
-      { label: 'Solicitar presupuesto', href: '#contact' },
+      { label: "Necesidades", href: "#belief" },
+      { label: "Qué hacemos", href: "#path" },
+      { label: "Cómo trabajamos", href: "#piece" },
+      { label: "Preguntas", href: "#faq" },
+      { label: "Contacto", href: "#contact" },
     ],
     hero: {
-      chapter: '01',
-      chapterTitle: 'Arribo',
-      title: 'El flujo no se detiene.\nTu sitio tampoco.',
-      subtitle: 'Diseñamos y desarrollamos soluciones digitales para que todo funcione mejor.',
-      continue: 'Continuar',
-      contact: 'Ir al contacto',
+      title: "Convertimos ideas en soluciones.",
+      subtitle:
+        "Somos una empresa de desarrollo tecnológico. Creamos software, aplicaciones, sitios web, sistemas y automatizaciones para resolver necesidades de personas, emprendimientos y empresas.",
+      continue: "Mirá qué podemos hacer",
+      contact: "Hablemos de tu proyecto",
+      imageAlt: "Equipo de trabajo reunido alrededor de una mesa",
     },
-    cta_text: 'Contactanos',
+    cta_text: "Contactanos",
     belief: {
- headline: 'Si no funciona bien, se nota',
- quote: 'Un buen funcionamiento no debería ser un privilegio',
- subtext:
- 'Cuando las cosas no están bien resueltas, el movimiento no ayuda: todo se vuelve más manual, más lento y más difícil de sostener.',
- problems: [
- 'Tenés muchos procesos manuales: responder consultas, hacer pedidos o actualizar información.',
- 'Tu negocio se rige en WhatsApp o mensjaes directos, y depende de que haya alguien disponible para guiar a los clientes.',
- 'No tenés una forma de guiar a la gente a entender qué ofrecés, por qué importa, y cómo seguir adelante.',
- ],
- },
- pathSection: {
- chapter: '03',
- chapterTitle: 'Orientación',
- heading: '¿Qué hacemos?',
- sub: 'Diseñamos y desarrollamos soluciones según lo que necesitás resolver, no según un servicio cerrado.',
- hint: '', selectedIntro: 'Si esto es tu caso', selectedAction: 'Contactanos →',
- defaultPrompt: 'Tocá una situación a la izquierda para ver cómo solemos abordarlo.',
- paths: [
- {
- id: 'new',
- label: 'Presencia que funciona',
- short: 'Nueva empresa, nueva oferta o primer sitio serio',
- response:
- 'Diseñamos y desarrollamos páginas y experiencias digitales pensadas para que sean claras, útiles y efectivas. Transmiten tu identidad de marca y tu propuesta de valor al mercado, y ayudan a los usuarios a agilizar la compra'
- },
- {
- id: 'repair',
- label: 'Procesos más simples',
- short: 'Menos manual, más ordenado.',
- response:
- 'Organizamos y optimizamos cómo funcionan las cosas en el día a día. Desde automatizaciones hasta flujos más claros, para que no todo dependa de intervención constante.'
- },
- {
- id: 'scale',
- label: 'Sistemas que conectan',
- short: 'Todo funcionando en conjunto.',
- response:
- 'Creamos soluciones que integran herramientas, canales y procesos para que todo esté conectado, sea más predecible y escale mejor.'
- },
- ],
- },
- signaturePiece: {
- chapter: '05',
- label: 'Una pieza',
- kicker: 'El resultado al que apuntamos',
- title: 'Claridad que mueve a la acción',
- role: 'Relevante si vendes servicios, productos o ideas',
- lede:
- 'Los detalles cambian cliente a cliente, pero el resultado que importa es el mismo: visitantes entienden quién sos, por qué importa y qué hacer después — sin que tengas que volver a explicar todo en privado.',
- body:
- 'Alineamos estructura, lenguaje e interacción para que tu sitio haga trabajo real por el negocio. Mismo nivel para un estudio, una clínica o un equipo en crecimiento: confianza, comprensión y un próximo paso claro.',
- footnote: 'Visual de ejemplo — reemplazalo con imágenes que encajen con tu rubro cuando estés listo.',
- },
- faq: {
- title: 'Preguntas frecuentes',
- subtitle: 'Respuestas breves a las dudas más comunes.',
- items: [
- {
- question: '¿Cuánto demora un proyecto?',
- answer:
- 'Depende del alcance. Un sitio enfocado suele ser pocas semanas; trabajos más grandes tardan más. Tras una llamada breve damos un rango realista.',
- },
- {
- question: '¿Puedo actualizar el sitio después?',
- answer:
- 'Sí. Recibís un traspaso para mantenerlo, o podemos quedarnos para updates e iteración.',
- },
- {
- question: '¿Incluyen hosting o dominio?',
- answer:
- 'Te damos un setup simple y te ayudamos a salir online. Dominio y hosting quedan a tu nombre.',
- },
- {
- question: '¿Cuánto cuesta un sitio?',
- answer:
- 'No hay tarifa fija: depende de tus necesidades. Contanos qué querés lograr y te respondemos con un rango o propuesta clara.',
- },
- {
- question: '¿Trabajan con pymes?',
- answer:
- 'Sí, cuando estás listo para tratar el sitio como parte de cómo ganás trabajo, no como un trámite.',
- },
- ],
- },
-contact: {
-  chapter: '06',
-  chapterTitle: 'Cierre',
-  title: 'Hablemos',
-  subtitle:
-    'Contanos qué querés mejorar o construir. Leemos todos los mensajes y respondemos con próximos pasos claros.',
-  submitLabel: 'Iniciar conversación',
-  formNote:
-    'No hace falta algo elaborado. Con una breve descripción alcanza para empezar.',
-  policy:
-    '¿Preferís algo rápido? Podés escribirnos por WhatsApp, pero el formulario nos ayuda a entender mejor tu caso.',
-  projectTypes: [
-    'Nuevo proyecto o lanzamiento',
-    'Mejorar algo que no está funcionando bien',
-    'Automatizar u ordenar procesos',
-    'Todavía no lo tengo claro',
-  ],
-  nameRequired: 'El nombre es obligatorio',
-  emailOrPhoneRequired: 'El email o teléfono es obligatorio',
-  invalidEmailOrPhone: 'Por favor ingresa un email o teléfono válido',
-  projectTypeRequired: 'El tipo de proyecto es obligatorio',
-}, 
- footer: {
- line: 'Transformando ideas en soluciones tecnológicas',
- contact: {
- title: 'Contacto',
- email: 'hello.bluesolutions@gmail.com',
- phone: '+54 9 11 7058-0326',
- instagram: '@bluesolutions.tech',
- },
-      social: [
-        { label: 'Instagram', href: 'https://www.instagram.com/bluesolutions.tech' },
-        { label: 'YouTube', href: 'https://www.youtube.com/bluesolutionstech' },
-        { label: 'TikTok', href: 'https://tiktok.com/@blue.solutions.tech' },
-        { label: 'LinkedIn', href: 'https://www.linkedin.com/company/blue-solutions-tech' },
-        { label: 'WhatsApp', href: 'https://wa.me/5491170580326' },
+      headline: "¿Qué necesitás resolver con tecnología?",
+      quote: "Una buena solución empieza por entender el problema.",
+      subtext:
+        "Acompañamos a personas y organizaciones con proyectos definidos y a quienes todavía están pensando cómo resolver lo que necesitan.",
+      problems: [
+        "Tenés una idea para una aplicación o un producto digital y querés explorar cómo hacerla realidad.",
+        "En tu negocio usan varias herramientas que no se integran entre sí.",
+        "Perdés tiempo en tareas repetitivas que podrían automatizarse.",
+        "Necesitás un sistema para administrar tu actividad o querés lanzar un producto digital.",
       ],
-
- legal: '© {year} Blue Solutions. All rights reserved.',
- motto: 'Transformando ideas en soluciones tecnológicas',
- },
- },
+    },
+    pathSection: {
+      heading: "Qué hacemos",
+      sub: "Creamos software a medida desde cero o adaptamos herramientas existentes a cada proyecto. Estas son algunas de nuestras áreas de trabajo, no un catálogo cerrado.",
+      hint: "",
+      groupLabel: "Qué hacemos",
+      selectedIntro: "Algunas opciones",
+      selectedAction: "Contanos sobre tu proyecto",
+      defaultPrompt: "Elegí un área para ver qué podemos hacer.",
+      paths: [
+        {
+          id: "new",
+          label: "Web y plataformas digitales",
+          short: "Sitios web, tiendas online y plataformas.",
+          response:
+            "Creamos sitios institucionales, tiendas online y plataformas a medida. Podemos empezar desde cero o mejorar un producto existente con los contenidos y las funciones que necesita.",
+        },
+        {
+          id: "repair",
+          label: "Aplicaciones y sistemas a medida",
+          short: "Apps web y móviles, sistemas de gestión y software.",
+          response:
+            "Hacemos aplicaciones web y móviles, sistemas de gestión y software a medida para personas y empresas. Definimos con vos el alcance y las funciones que necesita tu actividad o producto.",
+        },
+        {
+          id: "scale",
+          label: "Automatizaciones e integraciones",
+          short: "Herramientas conectadas, APIs y menos trabajo manual.",
+          response:
+            "Automatizamos tareas repetitivas y conectamos sistemas, servicios y herramientas. Según el caso, integramos APIs para que la información circule sin pasos manuales innecesarios.",
+        },
+      ],
+    },
+    faq: {
+      title: "Preguntas frecuentes",
+      subtitle: "Algunas dudas habituales antes de empezar.",
+      items: [
+        {
+          question: "¿Qué tipo de proyectos hacen y con quiénes trabajan?",
+          answer:
+            "Hacemos sitios web, tiendas online, aplicaciones, plataformas, sistemas a medida, automatizaciones e integraciones. Trabajamos con personas, emprendimientos y empresas.",
+        },
+        {
+          question: "¿Pueden crear una aplicación desde cero?",
+          answer:
+            "Sí. Acordamos para qué la necesitás, qué funciones son prioritarias y cuál será el alcance del proyecto.",
+        },
+        {
+          question: "¿Puedo consultar si todavía tengo solo una idea?",
+          answer:
+            "Sí. Contanos qué te gustaría resolver; no hace falta que tengas requisitos técnicos ni un plan cerrado.",
+        },
+        {
+          question: "¿Cuánto cuesta un proyecto?",
+          answer:
+            "El presupuesto depende del alcance y las funciones del proyecto. Cuando conozcamos lo que necesitás, podemos preparar una propuesta.",
+        },
+        {
+          question: "¿Cuánto tiempo lleva un proyecto?",
+          answer:
+            "El plazo depende del alcance y las funciones. Cuando conozcamos el proyecto, podemos estimar un cronograma.",
+        },
+        {
+          question: "¿Ofrecen mantenimiento y soporte?",
+          answer:
+            "Lo evaluamos en cada caso. Si hace falta, acordamos el mantenimiento o soporte y sus condiciones por separado.",
+        },
+        {
+          question: "¿Quién conserva la propiedad del desarrollo?",
+          answer:
+            "Depende del proyecto. Conversamos sobre la propiedad y las condiciones de uso al definir la propuesta.",
+        },
+      ],
+    },
+    contact: {
+      title: "Contanos qué tenés en mente",
+      subtitle:
+        "No hace falta que tengas todo definido. Contanos qué necesitás y lo vemos juntos.",
+      submitLabel: "Escribinos por WhatsApp",
+      policy:
+        "¿Preferís conversar directamente? También podés escribirnos por WhatsApp.",
+      projectTypes: [
+        "Sitio web o tienda online",
+        "Aplicación, plataforma o sistema a medida",
+        "Automatización o integración",
+        "Idea para un producto digital",
+        "Mejorar o conectar una solución existente",
+        "Todavía lo estoy definiendo",
+      ],
+      nameLabel: "Nombre",
+      namePlaceholder: "Tu nombre",
+      emailOrPhoneLabel: "Email o teléfono",
+      emailOrPhonePlaceholder: "tu@email.com o +54 9 11 1234-5678",
+      projectTypeLabel: "¿Qué te gustaría desarrollar?",
+      projectTypePlaceholder: "Elegí una opción",
+      messageLabel: "Contanos un poco más",
+      messagePlaceholder: "¿Qué te gustaría crear, mejorar o hacer más fácil?",
+      submitButtonLabel: "Enviar mensaje",
+      sendingLabel: "Enviando...",
+      successTitle: "Gracias por escribirnos.",
+      successMessage: "Recibimos tu mensaje.",
+      errorTitle: "No pudimos enviar tu mensaje",
+      configurationErrorTitle: "No pudimos enviar tu mensaje",
+      configurationErrorMessage:
+        "Revisá la configuración SMTP o escribinos por WhatsApp.",
+      setupInstructionsTitle: "Pasos para configurarlo",
+      setupInstructions: [
+        "Copiá .env.example como .env.local.",
+        "Completá los datos SMTP de tu proveedor de correo.",
+        "Reiniciá el servidor de desarrollo.",
+      ],
+      retryLabel: "Intentar de nuevo",
+      validationIntro: "Revisá estos datos:",
+      sendError: "Probá de nuevo en un momento o escribinos por WhatsApp.",
+      nameRequired: "Ingresá tu nombre.",
+      emailOrPhoneRequired: "Ingresá tu email o teléfono.",
+      invalidEmailOrPhone: "Ingresá un email o teléfono válido.",
+      projectTypeRequired: "Elegí el tipo de proyecto.",
+    },
+    footer: {
+      motto: "Tecnología pensada para resolver problemas reales.",
+      contact: {
+        title: "Contacto",
+        email: "hello.bluesolutions@gmail.com",
+        phone: "+54 9 11 7058-0326",
+        instagram: "@bluesolutions.tech",
+      },
+      footerNavLabel: "Navegación del pie de página",
+      social: [
+        {
+          label: "Instagram",
+          href: "https://www.instagram.com/bluesolutions.tech",
+        },
+        { label: "YouTube", href: "https://www.youtube.com/bluesolutionstech" },
+        { label: "TikTok", href: "https://tiktok.com/@blue.solutions.tech" },
+        {
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/company/blue-solutions-tech",
+        },
+        { label: "WhatsApp", href: "https://wa.me/5491170580326" },
+      ],
+      legal: "© {year} Blue Solutions. Todos los derechos reservados.",
+    },
+  },
 } as const;
 
 export const site = {
- name: 'Blue Solutions',
- shortName: 'Blue',
- tagline: 'Digital studio for clarity under pressure.',
- description:
- 'Blue Solutions is a digital agency that shapes web experiences through narrative, restraint, and craft — for teams who want their presence to feel inevitable.',
+  name: "Blue Solutions",
+  shortName: "Blue",
+  tagline: "Software y tecnología a medida",
+  description:
+    "Desarrollamos software, sitios web, aplicaciones, sistemas a medida, plataformas y automatizaciones para personas, emprendimientos y empresas. También creamos productos digitales propios.",
   logo: {
-    src: '/img/logo.png',
-    alt: 'Blue Solutions Logo',
+    src: "/img/logo.png",
+    alt: "Logo de Blue Solutions",
   },
   email: {
-    recipients: ['hello.bluesolutions@gmail.com', 'contact@bluesolutions.ar'],
-    from: 'noreply@bluesolutions.ar',
-    subject: 'New form submission from website',
+    recipients: ["hello.bluesolutions@gmail.com", "contact@bluesolutions.ar"],
+    from: "noreply@bluesolutions.ar",
+    subject: "New form submission from website",
   },
 } as const;
 
-export type PathId = 'new' | 'repair' | 'scale';
+export type PathId = "new" | "repair" | "scale";

@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { translations } from "@/content/site";
 
 export function LanguageToggle() {
   const { lang, setLang } = useLanguage();
+  const t = translations[lang];
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleDropdown = () => setIsOpen(!isOpen);
@@ -20,7 +22,7 @@ export function LanguageToggle() {
         type="button"
         onClick={toggleDropdown}
         className="rounded-lg border border-border/50 bg-card px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-primary"
-        aria-label="Select language"
+        aria-label={t.languageLabel}
       >
         {lang.toUpperCase()} ▾
       </button>

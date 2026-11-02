@@ -37,7 +37,7 @@ export function Header() {
 
         <nav
           className="hidden items-center gap-1 md:flex"
-          aria-label="Primary"
+          aria-label={t.navLabel}
         >
           {t.navLinks.map((link) => (
             <Link
@@ -64,11 +64,13 @@ export function Header() {
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          <span className="sr-only">
+            {open ? t.mobileMenu.close : t.mobileMenu.open}
+          </span>
           {open ? (
-            <X className="h-6 w-6" suppressHydrationWarning />
+            <X className="h-6 w-6" />
           ) : (
-            <Menu className="h-6 w-6" suppressHydrationWarning />
+            <Menu className="h-6 w-6" />
           )}
         </button>
       </Container>

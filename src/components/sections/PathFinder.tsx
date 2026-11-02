@@ -40,7 +40,7 @@ export function PathFinder() {
           <div
             className="relative z-10 flex min-w-0 flex-col gap-3 lg:col-span-5"
             role="group"
-            aria-label="Project situation"
+            aria-label={pathSection.groupLabel}
           >
             {paths.map((p) => {
               const isOn = active === p.id;

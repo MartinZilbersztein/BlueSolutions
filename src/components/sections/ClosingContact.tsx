@@ -26,9 +26,6 @@ export function ClosingContact() {
             <p className="mt-6 max-w-sm text-base leading-relaxed text-muted-foreground">
               {contact.subtitle}
             </p>
-            <p className="mt-8 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {contact.formNote}
-            </p>
             <p className="mt-8 hidden text-sm font-semibold text-foreground lg:block">
               {contact.policy}{" "}
               <a

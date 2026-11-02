@@ -80,7 +80,12 @@ export function ContactForm() {
 
       setSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An error occurred");
+      const errorMessage = err instanceof Error ? err.message : "";
+      setError(
+        errorMessage.toLowerCase().includes("configuration missing")
+          ? "configuration missing"
+          : contact.sendError,
+      );
     } finally {
       setLoading(false);
     }
@@ -92,9 +97,11 @@ export function ContactForm() {
         className="rounded-2xl border border-primary/30 bg-primary/10 p-8 text-center"
         role="status"
       >
-        <p className="text-lg font-semibold text-foreground">Thanks!</p>
+        <p className="text-lg font-semibold text-foreground">
+          {contact.successTitle}
+        </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          We&apos;ll read your message and get back to you shortly.
+          {contact.successMessage}
         </p>
       </div>
     );
@@ -107,16 +114,24 @@ export function ContactForm() {
         role="alert"
       >
         <p className="text-lg font-semibold text-red-600">
-          {error.includes('configuration missing') ? 'System Not Configured' : 'Error'}
+          {error.includes("configuration missing")
+            ? contact.configurationErrorTitle
+            : contact.errorTitle}
         </p>
-        <p className="mt-2 text-sm text-red-500/80">{error}</p>
-        {error.includes('configuration missing') && (
+        <p className="mt-2 text-sm text-red-500/80">
+          {error.includes("configuration missing")
+            ? contact.configurationErrorMessage
+            : error}
+        </p>
+        {error.includes("configuration missing") && (
           <div className="mt-4 text-left text-xs text-red-600/80 bg-red-500/5 p-3 rounded border border-red-500/20">
-            <p className="font-semibold mb-2">Developer: Setup Instructions</p>
+            <p className="font-semibold mb-2">
+              {contact.setupInstructionsTitle}
+            </p>
             <ol className="list-decimal list-inside space-y-1">
-              <li>Copy <code className="bg-red-500/10 px-1">.env.example</code> to <code className="bg-red-500/10 px-1">.env.local</code></li>
-              <li>Fill in SMTP_USER and SMTP_PASSWORD</li>
-              <li>Restart the dev server</li>
+              {contact.setupInstructions.map((instruction) => (
+                <li key={instruction}>{instruction}</li>
+              ))}
             </ol>
           </div>
         )}
@@ -124,7 +139,7 @@ export function ContactForm() {
           onClick={() => setError(null)}
           className="mt-4 text-sm font-medium text-red-600 underline hover:no-underline"
         >
-          Try again
+          {contact.retryLabel}
         </button>
       </div>
     );
@@ -135,7 +150,7 @@ export function ContactForm() {
       {validationErrors.length > 0 && (
         <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 mb-6">
           <p className="text-sm font-semibold text-red-600 mb-2">
-            {lang === 'es' ? 'Por favor corrige los siguientes errores:' : 'Please fix the following errors:'}
+            {contact.validationIntro}
           </p>
           <ul className="text-sm text-red-500/80 list-disc list-inside">
             {validationErrors.map((error, i) => (
@@ -147,7 +162,7 @@ export function ContactForm() {
       <div className="grid gap-6 border-b border-border/40 pb-8 sm:grid-cols-2">
         <div className="sm:col-span-1">
           <label htmlFor="name" className={labelClass}>
-            Name
+            {contact.nameLabel}
           </label>
           <input
             id="name"
@@ -155,13 +170,13 @@ export function ContactForm() {
             type="text"
             autoComplete="name"
             required
-            placeholder="Your name"
+            placeholder={contact.namePlaceholder}
             className={inputClass}
           />
         </div>
         <div className="sm:col-span-1">
           <label htmlFor="email" className={labelClass}>
-            Email o número de teléfono
+            {contact.emailOrPhoneLabel}
           </label>
           <input
             id="email"
@@ -169,13 +184,13 @@ export function ContactForm() {
             type="text"
             autoComplete="email"
             required
-            placeholder="tu@email.com o +54911234567"
+            placeholder={contact.emailOrPhonePlaceholder}
             className={inputClass}
           />
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="projectType" className={labelClass}>
-            Project type
+            {contact.projectTypeLabel}
           </label>
           <div className="relative">
             <select
@@ -186,7 +201,7 @@ export function ContactForm() {
               className={`${selectClass} w-full cursor-pointer appearance-none pr-8`}
             >
               <option value="" disabled>
-                Select an option
+                {contact.projectTypePlaceholder}
               </option>
               {contact.projectTypes.map((type) => (
                 <option key={type} value={type}>
@@ -201,13 +216,13 @@ export function ContactForm() {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="message" className={labelClass}>
-            Message
+            {contact.messageLabel}
           </label>
           <textarea
             id="message"
             name="message"
             rows={5}
-            placeholder="Goals, timeline, links—anything that helps us understand the project."
+            placeholder={contact.messagePlaceholder}
             className={`${inputClass} min-h-[8rem] resize-y`}
           />
         </div>
@@ -221,7 +236,7 @@ export function ContactForm() {
           className="sm:min-w-[11rem]"
           disabled={loading}
         >
-          {loading ? "Sending..." : contact.submitLabel}
+          {loading ? contact.sendingLabel : contact.submitButtonLabel}
         </Button>
       </div>
     </form>

@@ -38,7 +38,6 @@ export function FaqSection() {
                 <ChevronDown
                   className="absolute right-0 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
                   aria-hidden
-                  suppressHydrationWarning
                 />
               </summary>
               <p className="pb-4 text-center text-sm leading-relaxed text-muted-foreground">
