@@ -1,83 +1,71 @@
-import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
-import { emailConfig, generateEmailHTML } from '@/lib/email-config';
+import { NextRequest, NextResponse } from "next/server";
+import { Resend } from "resend";
+import {
+  emailConfig,
+  generateEmailHTML,
+  generateEmailText,
+  isEmail,
+  type ContactData,
+} from "@/lib/email-config";
+
+const MAX_LENGTH = { name: 120, email: 160, projectType: 120, message: 5000 };
+
+function clean(value: unknown, max: number) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
 
 export async function POST(request: NextRequest) {
+  let body: Record<string, unknown>;
   try {
-    const data = await request.json();
-    const { name, email, projectType, message, language } = data;
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
 
-    // Validación básica
-    if (!name || !email || !projectType) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
+  // Honeypot: real visitors never fill this hidden field, bots usually do.
+  if (clean(body.website, 200)) {
+    return NextResponse.json({ success: true });
+  }
 
-    // Check if SMTP credentials are configured
-    if (!emailConfig.smtp.auth.user || !emailConfig.smtp.auth.pass) {
-      console.warn(
-        '\n⚠️  EMAIL NOT CONFIGURED - Form submission blocked\n',
-        'To enable email submissions:\n',
-        '1. Copy .env.example to .env.local\n',
-        '2. Fill in SMTP_USER and SMTP_PASSWORD with your credentials\n',
-        '3. Restart the development server\n',
-        'Form data received:', JSON.stringify(data, null, 2)
-      );
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'Email configuration missing. Check server console for setup instructions.',
-          configured: false,
-        },
-        { status: 503 }
-      );
-    }
+  const data: ContactData = {
+    name: clean(body.name, MAX_LENGTH.name),
+    email: clean(body.email, MAX_LENGTH.email),
+    projectType: clean(body.projectType, MAX_LENGTH.projectType),
+    message: clean(body.message, MAX_LENGTH.message),
+    language: body.language === "en" ? "en" : "es",
+  };
 
-    // Create transporter
-    const transporter = nodemailer.createTransport(emailConfig.smtp);
+  if (!data.name || !data.email || !data.projectType) {
+    return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+  }
 
-    // Generate email content
-    const emailHTML = generateEmailHTML({
-      name,
-      email,
-      projectType,
-      message,
-      language,
-    });
-
-    // Send email to all recipients
-    const sendToRecipients = emailConfig.recipients.filter(
-      (r) => r && r.trim()
+  if (!emailConfig.apiKey) {
+    console.error(
+      "[contact] RESEND_API_KEY no está configurada. El mensaje no se envió:",
+      JSON.stringify(data),
     );
-
-    if (sendToRecipients.length === 0) {
-      console.warn('No email recipients configured');
-      return NextResponse.json({ success: true, message: 'Form received' });
-    }
-
-    await transporter.sendMail({
-      from: 'noreply@resend.dev',
-      to: sendToRecipients.join(', '),
-      subject: emailConfig.subject,
-      html: emailHTML,
-      replyTo: email,
-    });
-
-    return NextResponse.json({
-      success: true,
-      message: 'Email sent successfully',
-    });
-
-  } catch (error) {
-    console.error('Email sending error:', error);
-
     return NextResponse.json(
-      {
-        error: error instanceof Error ? error.message : 'Failed to send email',
-      },
-      { status: 500 }
+      { error: "Email configuration missing", configured: false },
+      { status: 503 },
     );
   }
+
+  const resend = new Resend(emailConfig.apiKey);
+
+  const { error } = await resend.emails.send({
+    from: emailConfig.from,
+    to: emailConfig.recipients,
+    subject: `${emailConfig.subject}: ${data.name}`,
+    html: generateEmailHTML(data),
+    text: generateEmailText(data),
+    // Only set reply-to when the visitor left an email (they may leave a phone).
+    ...(isEmail(data.email) ? { replyTo: data.email } : {}),
+  });
+
+  if (error) {
+    console.error("[contact] Error de Resend:", error);
+    return NextResponse.json({ error: "Failed to send email" }, { status: 502 });
+  }
+
+  return NextResponse.json({ success: true });
 }

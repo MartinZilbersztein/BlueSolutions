@@ -32,6 +32,7 @@ export function ContactForm() {
     const emailOrPhone = formData.get("email") as string;
     const projectType = formData.get("projectType") as string;
     const message = formData.get("message") as string;
+    const website = (formData.get("website") as string) || "";
 
     const errors: string[] = [];
 
@@ -65,6 +66,7 @@ export function ContactForm() {
       projectType,
       message: message?.trim() || "",
       language: lang,
+      website,
     };
 
     try {
@@ -79,13 +81,8 @@ export function ContactForm() {
       }
 
       setSubmitted(true);
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "";
-      setError(
-        errorMessage.toLowerCase().includes("configuration missing")
-          ? "configuration missing"
-          : contact.sendError,
-      );
+    } catch {
+      setError(contact.sendError);
     } finally {
       setLoading(false);
     }
@@ -113,40 +110,30 @@ export function ContactForm() {
         className="rounded-2xl border border-red-500/30 bg-red-500/10 p-8 text-center"
         role="alert"
       >
-        <p className="text-lg font-semibold text-red-600">
-          {error.includes("configuration missing")
-            ? contact.configurationErrorTitle
-            : contact.errorTitle}
-        </p>
-        <p className="mt-2 text-sm text-red-500/80">
-          {error.includes("configuration missing")
-            ? contact.configurationErrorMessage
-            : error}
-        </p>
-        {error.includes("configuration missing") && (
-          <div className="mt-4 text-left text-xs text-red-600/80 bg-red-500/5 p-3 rounded border border-red-500/20">
-            <p className="font-semibold mb-2">
-              {contact.setupInstructionsTitle}
-            </p>
-            <ol className="list-decimal list-inside space-y-1">
-              {contact.setupInstructions.map((instruction) => (
-                <li key={instruction}>{instruction}</li>
-              ))}
-            </ol>
-          </div>
-        )}
-        <button
-          onClick={() => setError(null)}
-          className="mt-4 text-sm font-medium text-red-600 underline hover:no-underline"
-        >
-          {contact.retryLabel}
-        </button>
+        <p className="text-lg font-semibold text-red-600">{contact.errorTitle}</p>
+        <p className="mt-2 text-sm text-red-500/80">{error}</p>
+        <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <a
+            href="https://wa.me/5491170580326"
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm font-semibold text-foreground underline hover:no-underline"
+          >
+            WhatsApp
+          </a>
+          <button
+            onClick={() => setError(null)}
+            className="text-sm font-medium text-red-600 underline hover:no-underline"
+          >
+            {contact.retryLabel}
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-transparent" noValidate>
+    <form onSubmit={handleSubmit} className="relative bg-transparent" noValidate>
       {validationErrors.length > 0 && (
         <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 mb-6">
           <p className="text-sm font-semibold text-red-600 mb-2">
@@ -159,6 +146,11 @@ export function ContactForm() {
           </ul>
         </div>
       )}
+      {/* Honeypot anti-spam: hidden from people, bots tend to fill it */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid gap-6 border-b border-border/40 pb-8 sm:grid-cols-2">
         <div className="sm:col-span-1">
           <label htmlFor="name" className={labelClass}>

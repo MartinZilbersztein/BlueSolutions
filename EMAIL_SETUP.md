@@ -1,113 +1,33 @@
-# Email Form Submission Setup
+# Formulario de contacto: cómo dejarlo andando
 
-## Quick Start
+El formulario manda los mensajes por mail usando [Resend](https://resend.com) (plan gratis: 3.000 mails por mes).
 
-Para que el formulario de contacto envíe emails, necesitas configurar las variables de entorno.
+## 1. Crear la clave
 
-### Paso 1: Crear `.env.local`
+1. Entrá a Resend con la cuenta de **hello.bluesolutions@gmail.com**.
+2. En **API Keys**, creá una clave nueva con permiso "Sending access".
+3. **Borrá la clave vieja** (la que empezaba con `re_GUk3...`): estuvo escrita en el código y conviene darla por expuesta.
 
-```bash
-cp .env.example .env.local
-```
+## 2. Cargar las variables
 
-### Paso 2: Configurar credenciales SMTP
+- **En el hosting (Vercel):** Project → Settings → Environment Variables. Cargá `RESEND_API_KEY` y, si querés, `RECIPIENT_1`, `RECIPIENT_2`, `EMAIL_FROM` y `NEXT_PUBLIC_SITE_URL`. Después hacé un nuevo deploy.
+- **En tu compu:** `cp .env.example .env.local`, completalo y corré `npm run dev`.
 
-Edita `.env.local` con tus credenciales. Aquí están las opciones más comunes:
+Nunca subas `.env.local` al repo (ya está en `.gitignore`).
 
-#### Gmail (Recomendado)
+## 3. Sin dominio propio vs. con dominio
 
-```env
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=tu-email@gmail.com
-SMTP_PASSWORD=tu-app-password
-RECIPIENT_1=hello.bluesolutions@gmail.com
-RECIPIENT_2=tu-otro-email@gmail.com
-```
+- **Sin dominio:** dejá `EMAIL_FROM` vacío. Resend manda desde `onboarding@resend.dev`, pero **solo entrega al mail con el que creaste la cuenta de Resend**. Por eso la cuenta tiene que ser hello.bluesolutions@gmail.com (o ese tiene que ser `RECIPIENT_1`).
+- **Con dominio (ej. bluesolutions.com.ar):** en Resend → Domains agregás el dominio y cargás los registros DNS que te muestra. Después poné `EMAIL_FROM=Blue Solutions <web@bluesolutions.com.ar>` y podés recibir en cualquier casilla.
 
-**Importante para Gmail:**
-- Debes usar una **App Password**, NO tu contraseña de Gmail
-- Pasos para crear App Password:
-  1. Ve a [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
-  2. Selecciona "Mail" y "Windows (or other device)"
-  3. Google genera una contraseña de 16 caracteres
-  4. Copia esa contraseña en `SMTP_PASSWORD`
+## 4. Probar
 
-#### SendGrid
+Mandá un mensaje desde la web publicada, una vez con mail y otra con teléfono. Si no llega:
+- Revisá spam.
+- En Vercel → Logs buscá líneas que empiecen con `[contact]`: ahí dice si falta la clave o qué respondió Resend.
+- En Resend → Emails ves cada envío y si se entregó.
 
-```env
-SMTP_HOST=smtp.sendgrid.net
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=apikey
-SMTP_PASSWORD=SG.tu-api-key
-RECIPIENT_1=hello.bluesolutions@gmail.com
-RECIPIENT_2=tu-otro-email@gmail.com
-```
+## Detalles
 
-#### AWS SES
-
-```env
-SMTP_HOST=email-smtp.us-east-1.amazonaws.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=tu-usuario-smtp
-SMTP_PASSWORD=tu-contraseña-smtp
-RECIPIENT_1=hello.bluesolutions@gmail.com
-RECIPIENT_2=tu-otro-email@gmail.com
-```
-
-### Paso 3: Reiniciar servidor
-
-```bash
-npm run dev
-```
-
-### Paso 4: Probar el formulario
-
-Llena el formulario de contacto y envía. Deberías recibir un email en los dos destinatarios configurados.
-
----
-
-## Troubleshooting
-
-### El formulario muestra "System Not Configured"
-- Verifica que el archivo `.env.local` exista
-- Asegúrate de que `SMTP_USER` y `SMTP_PASSWORD` no estén vacíos
-- Reinicia el servidor con `npm run dev`
-
-### Recibo "Authentication failed"
-- Verifica que las credenciales SMTP son correctas
-- Para Gmail: confirma que usas una App Password, no la contraseña de tu cuenta
-- Para SendGrid/AWS: verifica el API key o credenciales SMTP
-
-### El email no llega
-- Revisa la carpeta de spam
-- Verifica que `RECIPIENT_1` y `RECIPIENT_2` sean direcciones válidas
-- Comprueba la consola del servidor para mensajes de error
-
-### Errores en la consola del servidor
-- Ejecuta con `npm run dev` y revisa el terminal PowerShell
-- Los errores SMTP aparecerán allí
-
----
-
-## Producción (Vercel, Netlify, etc.)
-
-Cuando deployes a un servidor en la nube:
-
-1. **NO COMMITS `.env.local`** - Solo `.env.example` en git
-2. Añade las variables en el panel de tu hosting:
-   - Vercel: Project Settings → Environment Variables
-   - Netlify: Site settings → Build & deploy → Environment
-3. Las variables se inyectarán automáticamente en el build
-
----
-
-## Security Notes
-
-- Nunca comitees `.env.local` al repositorio
-- `.env.local` está en `.gitignore` (ya configurado)
-- Las credenciales solo viven en tu máquina local y en el hosting
-- En `.env.example` NO van credenciales reales
+- Si la persona deja un mail, al responder el correo le contestás directo a ella. Si deja un teléfono, el mail trae un link a WhatsApp.
+- Tiene un campo oculto anti-spam: los bots que lo completan no generan mails.
