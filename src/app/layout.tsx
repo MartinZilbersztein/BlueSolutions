@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { site } from "@/content/site";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,25 +28,33 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const siteUrl = getSiteUrl();
+const title = `${site.name} | ${site.tagline}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bluesolutions.ar"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: title,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   keywords: [
-    "desarrollo de software",
-    "desarrollo web",
+    "desarrollo de software a medida",
+    "desarrollo de software Buenos Aires",
+    "desarrollo web CABA",
+    "diseño de páginas web Buenos Aires",
     "desarrollo de aplicaciones",
-    "sistemas a medida",
+    "sistemas de gestión para pymes",
     "automatización de procesos",
-    "soluciones tecnológicas",
+    "software para pymes",
     "Blue Solutions",
   ],
   authors: [{ name: site.name }],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: `${site.name} — ${site.tagline}`,
+    title,
     description: site.description,
     url: "/",
     siteName: site.name,
@@ -54,13 +63,48 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: site.name,
+    title,
     description: site.description,
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+// Datos de negocio para Google (aparecer en búsquedas locales de CABA / Buenos Aires).
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${siteUrl}/#business`,
+  name: site.name,
+  description: site.description,
+  url: siteUrl,
+  logo: `${siteUrl}${site.logo.src}`,
+  image: `${siteUrl}/opengraph-image`,
+  telephone: site.phone,
+  email: site.email,
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Ciudad Autónoma de Buenos Aires",
+    addressRegion: "CABA",
+    addressCountry: "AR",
+  },
+  areaServed: [
+    { "@type": "City", name: "Ciudad Autónoma de Buenos Aires" },
+    { "@type": "State", name: "Provincia de Buenos Aires" },
+    { "@type": "Country", name: "Argentina" },
+  ],
+  knowsLanguage: ["es", "en"],
+  sameAs: site.sameAs,
+  serviceType: [
+    "Desarrollo de software a medida",
+    "Desarrollo de sitios web",
+    "Desarrollo de aplicaciones",
+    "Sistemas de gestión",
+    "Automatización de procesos",
+  ],
 };
 
 export default function RootLayout({
@@ -71,6 +115,10 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${inter.variable} ${syne.variable}`}>
       <body className="min-h-screen font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <LanguageProvider>
           <Header />
           <main>{children}</main>

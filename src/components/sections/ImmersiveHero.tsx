@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowDownRight } from "lucide-react";
 import { useLanguage, translations } from "@/context/LanguageContext";
+import { HeroMockup } from "@/components/sections/HeroMockup";
 
 export function ImmersiveHero() {
   const { lang } = useLanguage();
@@ -87,12 +88,7 @@ export function ImmersiveHero() {
               style={{ animationDelay: "240ms", animationFillMode: "forwards" }}
             >
               <div className="motion-safe:animate-hero-float motion-reduce:animate-none">
-                <img
-                  src="https://peru.unir.net/wp-content/uploads/sites/2/2024/07/Que-es-el-CEO-de-una-empresa-Estas-son-sus-habilidades-y-funciones2.jpg"
-                  alt={hero.imageAlt}
-                  className="aspect-[4/5] w-full object-cover"
-                  loading="lazy"
-                />
+                <HeroMockup lang={lang} label={hero.imageAlt} />
               </div>
             </figure>
 

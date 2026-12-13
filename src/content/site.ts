@@ -1,13 +1,13 @@
-﻿/**
+/**
  * Blue Solutions — site copy and translations.
  */
 
 export const translations = {
   en: {
     meta: {
-      title: "Blue Solutions — Software and technology development",
+      title: "Blue Solutions | Custom software development in Buenos Aires",
       description:
-        "We build custom software, websites, applications, business systems, platforms, and automations for individuals, startups, and companies. We also develop our own digital products.",
+        "Custom software development in Buenos Aires, Argentina: websites, applications, business systems, and automations for small businesses, startups, and companies.",
     },
     navLabel: "Main navigation",
     mobileMenu: {
@@ -26,10 +26,10 @@ export const translations = {
     hero: {
       title: "Ideas turned into\nreal solutions.",
       subtitle:
-        "We develop software, applications, websites, systems, and automations to solve needs for individuals, startups, and companies.",
+        "We develop software, applications, websites, systems, and automations for individuals, startups, and companies, from Buenos Aires, Argentina.",
       continue: "See what you can build",
       contact: "Talk to us",
-      imageAlt: "Business team meeting around a table",
+      imageAlt: "Example dashboard of a custom system: bookings, orders, and automations",
     },
     cta_text: "Get in touch",
     belief: {
@@ -84,6 +84,11 @@ export const translations = {
           question: "What do you develop, and who do you work with?",
           answer:
             "We build websites, online stores, applications, platforms, custom systems, software, automations, and integrations. We work with individuals, entrepreneurs, and companies.",
+        },
+        {
+          question: "Where are you based?",
+          answer:
+            "We are based in Buenos Aires City, Argentina, and work with clients across Argentina and abroad, in person or fully remote.",
         },
         {
           question: "Can you build an app from scratch?",
@@ -145,15 +150,6 @@ export const translations = {
       successTitle: "Thanks for getting in touch.",
       successMessage: "We have received your message.",
       errorTitle: "We could not send your message",
-      configurationErrorTitle: "The contact form could not send your message",
-      configurationErrorMessage:
-        "Please check the SMTP settings or contact us on WhatsApp.",
-      setupInstructionsTitle: "Setup instructions",
-      setupInstructions: [
-        "Copy .env.example to .env.local.",
-        "Add the SMTP settings for your email provider.",
-        "Restart the development server.",
-      ],
       retryLabel: "Try again",
       validationIntro: "Please correct the following errors:",
       sendError: "Please try again in a moment or contact us on WhatsApp.",
@@ -189,9 +185,9 @@ export const translations = {
   },
   es: {
     meta: {
-      title: "Blue Solutions — Desarrollo de software y tecnología",
+      title: "Blue Solutions | Desarrollo de software a medida en Buenos Aires",
       description:
-        "Desarrollamos software, sitios web, aplicaciones, sistemas a medida, plataformas y automatizaciones para personas, emprendimientos y empresas. También creamos productos digitales propios.",
+        "Desarrollo de software a medida en Buenos Aires: sitios web, aplicaciones, sistemas de gestión y automatizaciones para pymes, emprendimientos y empresas de CABA y GBA.",
     },
     navLabel: "Navegación principal",
     mobileMenu: {
@@ -210,10 +206,10 @@ export const translations = {
     hero: {
       title: "Convertimos ideas en soluciones.",
       subtitle:
-        "Somos una empresa de desarrollo tecnológico. Creamos software, aplicaciones, sitios web, sistemas y automatizaciones para resolver necesidades de personas, emprendimientos y empresas.",
+        "Somos una empresa de desarrollo tecnológico. Creamos software, aplicaciones, sitios web, sistemas y automatizaciones para personas, emprendimientos y empresas de CABA, Gran Buenos Aires y todo el país.",
       continue: "Mirá qué podemos hacer",
       contact: "Hablemos de tu proyecto",
-      imageAlt: "Equipo de trabajo reunido alrededor de una mesa",
+      imageAlt: "Ejemplo de panel de un sistema a medida: turnos, pedidos y automatizaciones",
     },
     cta_text: "Contactanos",
     belief: {
@@ -268,6 +264,11 @@ export const translations = {
           question: "¿Qué tipo de proyectos hacen y con quiénes trabajan?",
           answer:
             "Hacemos sitios web, tiendas online, aplicaciones, plataformas, sistemas a medida, automatizaciones e integraciones. Trabajamos con personas, emprendimientos y empresas.",
+        },
+        {
+          question: "¿Dónde trabajan?",
+          answer:
+            "Estamos en la Ciudad de Buenos Aires y trabajamos con clientes de CABA, Gran Buenos Aires y el resto del país. Podemos reunirnos en persona en CABA o hacer todo de forma remota.",
         },
         {
           question: "¿Pueden crear una aplicación desde cero?",
@@ -329,15 +330,6 @@ export const translations = {
       successTitle: "Gracias por escribirnos.",
       successMessage: "Recibimos tu mensaje.",
       errorTitle: "No pudimos enviar tu mensaje",
-      configurationErrorTitle: "No pudimos enviar tu mensaje",
-      configurationErrorMessage:
-        "Revisá la configuración SMTP o escribinos por WhatsApp.",
-      setupInstructionsTitle: "Pasos para configurarlo",
-      setupInstructions: [
-        "Copiá .env.example como .env.local.",
-        "Completá los datos SMTP de tu proveedor de correo.",
-        "Reiniciá el servidor de desarrollo.",
-      ],
       retryLabel: "Intentar de nuevo",
       validationIntro: "Revisá estos datos:",
       sendError: "Probá de nuevo en un momento o escribinos por WhatsApp.",
@@ -376,17 +368,20 @@ export const translations = {
 export const site = {
   name: "Blue Solutions",
   shortName: "Blue",
-  tagline: "Software y tecnología a medida",
+  tagline: "Desarrollo de software a medida en Buenos Aires",
   description:
-    "Desarrollamos software, sitios web, aplicaciones, sistemas a medida, plataformas y automatizaciones para personas, emprendimientos y empresas. También creamos productos digitales propios.",
+    "Desarrollo de software a medida en Buenos Aires: sitios web, aplicaciones, sistemas de gestión y automatizaciones para pymes, emprendimientos y empresas de CABA y GBA.",
+  phone: "+54 9 11 7058-0326",
+  email: "hello.bluesolutions@gmail.com",
+  sameAs: [
+    "https://www.instagram.com/bluesolutions.tech",
+    "https://www.youtube.com/bluesolutionstech",
+    "https://tiktok.com/@blue.solutions.tech",
+    "https://www.linkedin.com/company/blue-solutions-tech",
+  ],
   logo: {
     src: "/img/logo.png",
     alt: "Logo de Blue Solutions",
-  },
-  email: {
-    recipients: ["hello.bluesolutions@gmail.com", "contact@bluesolutions.ar"],
-    from: "noreply@bluesolutions.ar",
-    subject: "New form submission from website",
   },
 } as const;
 
